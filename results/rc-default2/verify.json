@@ -1,0 +1,64 @@
+{
+  "run": "rc-default2",
+  "attempts": 253925,
+  "acked": 253901,
+  "failed": 3,
+  "ambiguous": 21,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 21,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "17:54:40.328",
+  "last_event": "18:16:27.773",
+  "outages": [
+    {
+      "from": "17:55:05.830",
+      "to": "17:55:08.190",
+      "seconds": 2.36022,
+      "errors_in_window": 4,
+      "first_error": "timeout: context deadline exceeded"
+    },
+    {
+      "from": "17:57:19.086",
+      "to": "17:57:21.436",
+      "seconds": 2.350015,
+      "errors_in_window": 4,
+      "first_error": "timeout: context deadline exceeded"
+    },
+    {
+      "from": "17:58:02.434",
+      "to": "17:58:05.338",
+      "seconds": 2.903892,
+      "errors_in_window": 4,
+      "first_error": "timeout: context deadline exceeded"
+    },
+    {
+      "from": "17:58:31.564",
+      "to": "17:58:33.920",
+      "seconds": 2.356325,
+      "errors_in_window": 4,
+      "first_error": "timeout: context deadline exceeded"
+    },
+    {
+      "from": "18:01:35.207",
+      "to": "18:01:38.200",
+      "seconds": 2.993571,
+      "errors_in_window": 4,
+      "first_error": "timeout: context deadline exceeded"
+    }
+  ],
+  "error_kinds": {
+    "context canceled": 1,
+    "timeout: context already done: context canceled": 3,
+    "timeout: context deadline exceeded": 20
+  },
+  "ok_latency_ms": {
+    "p100": 1607,
+    "p50": 0,
+    "p95": 2,
+    "p99": 21
+  }
+}

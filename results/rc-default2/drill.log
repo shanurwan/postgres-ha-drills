@@ -1,0 +1,128 @@
+01:52:59.317 run=rc-default2 rounds=4 pgbench scale=80 extra_env=none
+01:53:55.184 leader=drl-pg-1
+done in 38.26 s (drop tables 0.00 s, create tables 0.03 s, client-side generate 20.88 s, vacuum 2.45 s, primary keys 14.89 s).
+db size: 1204 MB
+01:54:39.808 target replica=drl-pg-3
+01:54:59.967 round 1: reinitialize drl-pg-3 (restarts=0 wipe_attempts=0)
+reinitialize started
+01:56:48.067 round 1: streaming after 108s container_restarts=+1 wipe_attempts=1
+  r1 | 2026-11-28T17:55:13.507694Z ERROR Patroni unresponsive - exiting failures=3
+  r1 | 2026-11-28T17:55:15.509787Z ERROR wrapper recovery exit — persistent history and pgdata state attached exit_kind="health-failures-exhausted" exits_last_15m=1 exits_last_24h=1 backoff_secs=0 pgdata=control-less (12 entrie
+  r1 | 2026-11-28T17:55:20.699604Z  WARN Incomplete clone detected (non-empty pgdata, missing pg_control) — wiping so Patroni re-clones from the leader data_dir=/var/lib/postgresql/data/pgdata leader=drl-pg-1 attempt=1 max_atte
+  r1 | 2026-11-28 17:56:23,412 INFO: replica has been created using basebackup
+01:57:08.206 round 2: reinitialize drl-pg-3 (restarts=1 wipe_attempts=1)
+reinitialize started
+01:58:57.299 round 2: streaming after 109s container_restarts=+1 wipe_attempts=2
+  r2 | 2026-11-28T17:57:21.298026Z ERROR Patroni unresponsive - exiting failures=3
+  r2 | 2026-11-28T17:57:23.300338Z ERROR wrapper recovery exit — persistent history and pgdata state attached exit_kind="health-failures-exhausted" exits_last_15m=2 exits_last_24h=2 backoff_secs=0 pgdata=control-less (12 entrie
+  r2 | 2026-11-28T17:57:28.742251Z  WARN Incomplete clone detected (non-empty pgdata, missing pg_control) — wiping so Patroni re-clones from the leader data_dir=/var/lib/postgresql/data/pgdata leader=drl-pg-1 attempt=2 max_atte
+  r2 | 2026-11-28 17:58:34,146 INFO: replica has been created using basebackup
+01:59:17.445 round 3: reinitialize drl-pg-3 (restarts=2 wipe_attempts=2)
+reinitialize started
+02:01:04.995 round 3: streaming after 107s container_restarts=+1 wipe_attempts=3
+  r3 | 2026-11-28T17:59:29.262679Z ERROR Patroni unresponsive - exiting failures=3
+  r3 | 2026-11-28T17:59:31.266179Z ERROR wrapper recovery exit — persistent history and pgdata state attached exit_kind="health-failures-exhausted" exits_last_15m=3 exits_last_24h=3 backoff_secs=0 pgdata=control-less (12 entrie
+  r3 | 2026-11-28T17:59:36.831169Z  WARN Incomplete clone detected (non-empty pgdata, missing pg_control) — wiping so Patroni re-clones from the leader data_dir=/var/lib/postgresql/data/pgdata leader=drl-pg-1 attempt=3 max_atte
+  r3 | 2026-11-28 18:00:41,593 INFO: replica has been created using basebackup
+02:01:25.194 round 4: reinitialize drl-pg-3 (restarts=3 wipe_attempts=3)
+reinitialize started
+02:16:27.550 round 4: NOT streaming after 900s (state=stopped) container_restarts=+1 wipe_attempts=3
+  r4 | 2026-11-28T18:01:37.459778Z ERROR Patroni unresponsive - exiting failures=3
+  r4 | 2026-11-28T18:01:39.461961Z ERROR wrapper recovery exit — persistent history and pgdata state attached exit_kind="health-failures-exhausted" exits_last_15m=4 exits_last_24h=4 backoff_secs=0 pgdata=control-less (12 entrie
+  r4 | 2026-11-28T18:01:44.540964Z  WARN Incomplete clone detected, but 3 previous wipes already failed to complete a clone — refusing to wipe again (usually a volume too small for the primary, or full) data_dir=/var/lib/postgr
+  r4 | 2026-11-28 18:01:45,144 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:01:45,195 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:01:51,818 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:02:01,842 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:02:11,808 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:02:21,814 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:02:31,865 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:02:41,727 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:02:51,808 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:03:01,818 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:03:11,829 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:03:21,810 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:03:31,832 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:03:41,810 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:03:51,810 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:04:01,827 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:04:11,845 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:04:21,809 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:04:31,825 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:04:41,811 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:04:51,810 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:05:01,818 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:05:11,811 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:05:21,808 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:05:31,815 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:05:41,812 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:05:51,810 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:06:01,822 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:06:11,809 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:06:21,818 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:06:31,818 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:06:41,808 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:06:51,809 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:07:01,828 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:07:11,812 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:07:21,807 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:07:31,838 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:07:41,809 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:07:51,861 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:08:01,777 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:08:11,812 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:08:21,809 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:08:31,834 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:08:41,822 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:08:51,808 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:09:01,820 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:09:11,808 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:09:21,853 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:09:31,811 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:09:41,808 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:09:51,808 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:10:01,820 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:10:11,810 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:10:21,807 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:10:31,824 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:10:41,811 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:10:51,818 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:11:01,822 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:11:11,810 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:11:21,810 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:11:31,810 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:11:41,808 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:11:51,811 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:12:01,821 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:12:11,808 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:12:21,808 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:12:31,849 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:12:41,810 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:12:51,811 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:13:01,847 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:13:11,816 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:13:21,808 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:13:31,817 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:13:41,810 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:13:51,808 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:14:01,848 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:14:11,812 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:14:21,810 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:14:31,820 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:14:41,817 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:14:51,808 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:15:01,819 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:15:11,810 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:15:21,820 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:15:31,822 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:15:41,820 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:15:51,817 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:16:01,822 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:16:11,815 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+  r4 | 2026-11-28 18:16:21,815 INFO: data dir for the cluster is not empty, but system ID is invalid; consider doing reinitialize
+02:21:28.168 cluster not healthy after 300s
+{"members": [{"name": "drl-pg-1", "role": "leader", "state": "running", "api_url": "http://drl-pg-1.ha:8008/patroni", "host": "drl-pg-1.ha", "port": 5432, "timeline": 1}, {"name": "drl-pg-2", "role": "replica", "state": "streaming", "api_url": "http://drl-pg-2.ha:8008/patroni", "host": "drl-pg-2.ha", "port": 5432, "timeline": 1, "receive_lag": 0, "receive_lsn": "0/4DB51678", "replay_lag": 0, "replay_lsn": "0/4DB51678", "lag": 0, "lsn": "0/4DB51678"}, {"name": "drl-pg-3", "role": "replica", "state": "stopped", "api_url": "http://drl-pg-3.ha:8008/patroni", "host": "drl-pg-3.ha", "port": 5432, "receive_lsn": "unknown", "receive_lag": "unknown", "replay_lsn": "unknown", "replay_lag": "unknown", "lsn": "unknown", "lag": "unknown"}], "scope": "drl"}02:21:28.243 WARNING: not healthy at the end
+container /drl-pg-1 restarts=0
+container /drl-pg-2 restarts=0
+container /drl-pg-3 restarts=4
+RESULT acked=253901 lost_acked=0

@@ -74,7 +74,7 @@ A run takes 4 to 8 minutes. Results go to `~/hadrill/results/<run-id>/`.
 - One HAProxy, no PgBouncer, PITR off.
 - The runs named `part-async-*` and `kill-async-1b` came before `--restart on-failure` was added, so the old leader wasn't restarted after its exit. It doesn't change the lost-write counts, which come from the new leader.
 - The sync-mode rows are one run each.
-- `rc-default` kept only its drill log (its container logs were lost when the next run started too early); `rc-default2` repeats it with every container log.
+- `rc-default` kept only its drill log (its container logs were lost when the next run started too early); `rc-default2` repeats it with every container log and the same result: 4 restarts on the re-cloned node, stuck in round 4, 253,901 acknowledged writes and none lost.
 - Not tested: an etcd failure during a leader failure, disk faults, and major-version upgrades.
 
 ## Layout
