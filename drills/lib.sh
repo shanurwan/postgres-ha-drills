@@ -18,6 +18,9 @@ log() { printf '%s %s\n' "$(date +%H:%M:%S.%3N)" "$*" >&2; }
 
 down() {
   docker ps -aq --filter "label=$LABEL" | xargs -r docker rm -f >/dev/null
+  for net in "$P-cli" "$P-ha"; do  # unlabelled helpers (writer, psql) still attached
+    docker network inspect "$net" -f '{{range $k,$v := .Containers}}{{$k}} {{end}}' 2>/dev/null | xargs -r docker rm -f >/dev/null 2>&1 || true
+  done
   docker volume ls -q --filter "label=$LABEL" | xargs -r docker volume rm >/dev/null
   docker network rm "$P-ha" "$P-cli" >/dev/null 2>&1 || true
 }
@@ -37,6 +40,7 @@ up() {
       -e ETCD_INITIAL_CLUSTER_TOKEN=$P-token -e ETCD_INITIAL_CLUSTER_STATE=new \
       "$ETCD_IMAGE" >/dev/null
   done
+  local ee=(); for kv in ${PG_EXTRA_ENV:-}; do ee+=(-e "$kv"); done
   for i in 1 2 3; do
     n=$P-pg-$i
     docker volume create --label "$LABEL" "$n-vol" >/dev/null
@@ -45,7 +49,7 @@ up() {
       -e PATRONI_ENABLED=true -e PATRONI_NAME=$n -e PATRONI_SCOPE=$P \
       -e RAILWAY_PRIVATE_DOMAIN=$n.ha -e PATRONI_ETCD3_HOSTS=$hosts \
       -e POSTGRES_PASSWORD=test -e PATRONI_REPLICATION_PASSWORD=replpass -e PATRONI_SUPERUSER_PASSWORD=test \
-      -e PATRONI_SYNCHRONOUS_MODE=$SYNC \
+      -e PATRONI_SYNCHRONOUS_MODE=$SYNC "${ee[@]}" \
       -e PGDATA=/var/lib/postgresql/data/pgdata -v "$n-vol:/var/lib/postgresql/data" \
       "$PG_IMAGE" >/dev/null
     docker network connect --alias "$n.cli" "$P-cli" "$n"

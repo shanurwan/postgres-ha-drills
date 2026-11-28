@@ -1,0 +1,7 @@
+00:56:46.404 run=c-etcd-quorum-sync-1 fault=etcd-quorum sync=true image=pgha-pg:18 workers=8 rate=100/s each
+00:57:45.764 leader=drl-pg-2
+00:58:15.887 FAULT etcd-quorum on drl-pg-2
+00:59:30.685 HEAL etcd-quorum
+01:00:16.483 writers done
+01:00:17.619 leader after: drl-pg-2
+RESULT acked=119269 lost_acked=0 ambiguous=0 (present 0) failed=0 failed_present=0 outages=[]

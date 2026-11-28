@@ -1,0 +1,24 @@
+{
+  "run": "c-etcd-quorum-sync-1",
+  "attempts": 119269,
+  "acked": 119269,
+  "failed": 0,
+  "ambiguous": 0,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 0,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "16:57:46.285",
+  "last_event": "17:00:16.262",
+  "outages": null,
+  "error_kinds": {},
+  "ok_latency_ms": {
+    "p100": 58,
+    "p50": 2,
+    "p95": 4,
+    "p99": 11
+  }
+}

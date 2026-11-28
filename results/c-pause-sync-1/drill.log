@@ -1,0 +1,7 @@
+00:53:16.038 run=c-pause-sync-1 fault=pause sync=true image=pgha-pg:18 workers=8 rate=100/s each
+00:54:11.869 leader=drl-pg-3
+00:54:42.006 FAULT pause on drl-pg-3
+00:55:52.893 HEAL pause
+00:56:42.684 writers done
+00:56:43.475 leader after: drl-pg-1
+RESULT acked=81430 lost_acked=0 ambiguous=8 (present 0) failed=28771 failed_present=0 outages=[46.9]

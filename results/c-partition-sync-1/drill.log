@@ -1,0 +1,7 @@
+00:49:47.447 run=c-partition-sync-1 fault=partition sync=true image=pgha-pg:18 workers=8 rate=100/s each
+00:50:40.976 leader=drl-pg-3
+00:51:11.167 FAULT partition on drl-pg-3
+00:52:22.529 HEAL partition
+00:53:12.022 writers done
+00:53:13.067 leader after: drl-pg-2
+RESULT acked=83919 lost_acked=0 ambiguous=96 (present 0) failed=11083 failed_present=0 outages=[43.0]

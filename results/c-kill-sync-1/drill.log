@@ -1,0 +1,7 @@
+00:46:20.106 run=c-kill-sync-1 fault=kill sync=true image=pgha-pg:18 workers=8 rate=100/s each
+00:47:12.347 leader=drl-pg-1
+00:47:42.497 FAULT kill on drl-pg-1
+00:48:54.920 HEAL kill
+00:49:43.212 writers done
+00:49:44.125 leader after: drl-pg-2
+RESULT acked=83958 lost_acked=0 ambiguous=8 (present 0) failed=29411 failed_present=0 outages=[44.4]

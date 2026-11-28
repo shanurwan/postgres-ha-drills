@@ -14,7 +14,9 @@ for run in sorted(os.listdir(root)):
         continue
     log = open(os.path.join(root, run, "drill.log")).read() if os.path.exists(os.path.join(root, run, "drill.log")) else ""
     m = re.search(r"fault=(\S+) sync=(\S+)", log)
-    fault, sync = (m.group(1), "sync" if m.group(2) == "true" else "async") if m else ("?", "?")
+    if not m:  # re-clone runs (reclone.sh) have their own table in the README
+        continue
+    fault, sync = m.group(1), ("sync" if m.group(2) == "true" else "async")
     out = ", ".join(f"{o['seconds']:.1f}" for o in (s.get("outages") or [])) or "none"
     lat = s.get("ok_latency_ms", {})
     rows.append((fault, sync, run, s["acked"], s["lost_acked"], s["ambiguous"], s["ambiguous_present"],

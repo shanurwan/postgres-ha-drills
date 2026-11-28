@@ -1,0 +1,50 @@
+{
+  "run": "rc-control",
+  "attempts": 240139,
+  "acked": 240123,
+  "failed": 1,
+  "ambiguous": 15,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 15,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "17:32:06.473",
+  "last_event": "17:52:43.881",
+  "outages": [
+    {
+      "from": "17:32:38.603",
+      "to": "17:32:42.190",
+      "seconds": 3.58761,
+      "errors_in_window": 4,
+      "first_error": "timeout: context deadline exceeded"
+    },
+    {
+      "from": "17:33:21.222",
+      "to": "17:33:24.981",
+      "seconds": 3.759488,
+      "errors_in_window": 4,
+      "first_error": "timeout: context deadline exceeded"
+    },
+    {
+      "from": "17:38:43.263",
+      "to": "17:38:47.252",
+      "seconds": 3.989367,
+      "errors_in_window": 4,
+      "first_error": "timeout: context deadline exceeded"
+    }
+  ],
+  "error_kinds": {
+    "context canceled": 3,
+    "timeout: context already done: context canceled": 1,
+    "timeout: context deadline exceeded": 12
+  },
+  "ok_latency_ms": {
+    "p100": 1973,
+    "p50": 0,
+    "p95": 2,
+    "p99": 23
+  }
+}

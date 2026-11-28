@@ -1,0 +1,39 @@
+{
+  "run": "c-partition-sync-1",
+  "attempts": 95098,
+  "acked": 83919,
+  "failed": 11083,
+  "ambiguous": 96,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {
+    "canceling the wait for synchronous replication and terminating connection due to administrator command": 8
+  },
+  "ambiguous_present": 0,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "16:50:41.724",
+  "last_event": "16:53:11.699",
+  "outages": [
+    {
+      "from": "16:51:11.188",
+      "to": "16:51:54.220",
+      "seconds": 43.031938,
+      "errors_in_window": 11179,
+      "first_error": "timeout: context deadline exceeded"
+    }
+  ],
+  "error_kinds": {
+    "57P03 the database system is shutting down": 7609,
+    "context deadline exceeded": 8,
+    "timeout: context deadline exceeded": 88,
+    "unexpected EOF": 3474
+  },
+  "ok_latency_ms": {
+    "p100": 73,
+    "p50": 2,
+    "p95": 5,
+    "p99": 19
+  }
+}

@@ -1,0 +1,22 @@
+01:30:12.504 run=rc-control rounds=4 pgbench scale=80 extra_env=PATRONI_MAX_HEALTH_FAILURES=100000
+01:31:05.780 leader=drl-pg-1
+done in 54.93 s (drop tables 0.00 s, create tables 0.01 s, client-side generate 35.63 s, vacuum 0.64 s, primary keys 18.65 s).
+db size: 1204 MB
+01:32:05.808 target replica=drl-pg-3
+01:32:25.916 round 1: reinitialize drl-pg-3 (restarts=0 wipe_attempts=0)
+reinitialize started
+01:33:54.725 round 1: streaming after 89s container_restarts=+0 wipe_attempts=0
+  r1 | 2026-11-28 17:33:30,260 INFO: replica has been created using basebackup
+01:34:14.855 round 2: reinitialize drl-pg-3 (restarts=0 wipe_attempts=0)
+reinitialize started
+01:35:41.313 round 2: streaming after 87s container_restarts=+0 wipe_attempts=0
+  r2 | 2026-11-28 17:35:17,920 INFO: replica has been created using basebackup
+01:36:01.541 round 3: reinitialize drl-pg-3 (restarts=0 wipe_attempts=0)
+reinitialize started
+01:37:28.452 round 3: streaming after 87s container_restarts=+0 wipe_attempts=0
+  r3 | 2026-11-28 17:37:05,018 INFO: replica has been created using basebackup
+01:37:48.563 round 4: reinitialize drl-pg-3 (restarts=0 wipe_attempts=0)
+reinitialize started
+01:39:16.869 round 4: streaming after 88s container_restarts=+0 wipe_attempts=0
+  r4 | 2026-11-28 17:38:53,574 INFO: replica has been created using basebackup
+RESULT acked=240123 lost_acked=0 outages=[3.6, 3.8, 4.0]
