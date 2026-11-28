@@ -42,7 +42,7 @@ With the defaults, the steady-state health loop exits after 3 failed checks 5 s 
 
 There are two Docker networks. `ha` carries etcd and replication; `cli` carries HAProxy and the client. Disconnecting a node from `ha` cuts it off from etcd and the other members while HAProxy can still reach it.
 
-The client is [ackcheck](https://github.com/shanurwan/multigres-ackcheck). Every insert has a unique key and is logged as acknowledged, failed (rejected before it was sent), or ambiguous (connection lost after sending). Afterwards `ackcheck verify` reads the table on the new leader: an acknowledged row that is missing is lost; a failed row that is present would be a bug.
+The client is [ackcheck](tools/ackcheck/), in this repo. Every insert has a unique key and is logged as acknowledged, failed (rejected before it was sent), or ambiguous (connection lost after sending). Afterwards `ackcheck verify` reads the table on the new leader: an acknowledged row that is missing is lost; a failed row that is present would be a bug.
 
 Each run keeps the drill log, Patroni's view of the cluster once a second (`roles.log`), the cluster before and after, the verify summary, and every write and container log in `raw.tar.gz`.
 
@@ -51,12 +51,12 @@ Each run keeps the drill log, Patroni's view of the cluster once a second (`role
 On a Linux host with Docker, Go and Python 3:
 
 ```sh
-git clone https://github.com/railwayapp-templates/postgres-ha && cd postgres-ha
-docker build --build-arg POSTGRES_VERSION=18 -f postgres-patroni/Dockerfile -t pgha-pg:18 .
-docker build -f etcd/Dockerfile -t pgha-etcd .
-docker build -f haproxy/Dockerfile -t pgha-haproxy .
+git clone https://github.com/railwayapp-templates/postgres-ha
+(cd postgres-ha && docker build --build-arg POSTGRES_VERSION=18 -f postgres-patroni/Dockerfile -t pgha-pg:18 . \
+  && docker build -f etcd/Dockerfile -t pgha-etcd . && docker build -f haproxy/Dockerfile -t pgha-haproxy .)
 
-git clone https://github.com/shanurwan/multigres-ackcheck && (cd multigres-ackcheck && CGO_ENABLED=0 go build -o ~/hadrill/ackcheck .)
+git clone https://github.com/shanurwan/postgres-ha-drills && cd postgres-ha-drills
+mkdir -p ~/hadrill && (cd tools/ackcheck && CGO_ENABLED=0 go build -o ~/hadrill/ackcheck .)
 cp drills/*.sh drills/summarize.py ~/hadrill/ && cd ~/hadrill
 
 SYNC=false ./drill.sh partition run1      # one drill
@@ -86,6 +86,7 @@ A run takes 4 to 8 minutes. Results go to `~/hadrill/results/<run-id>/`.
 | `drills/campaign.sh` | every fault in async and sync mode |
 | `drills/reclone.sh` | repeated re-clones of a running replica, with restarts and the wipe counter recorded |
 | `drills/summarize.py` | `results/*/verify.json` to the summary table |
+| `tools/ackcheck/` | the write checker (Go): logs every write, verifies every acknowledged one afterwards |
 | `results/` | one folder per run, and `SUMMARY.md` |
 
 ## License
