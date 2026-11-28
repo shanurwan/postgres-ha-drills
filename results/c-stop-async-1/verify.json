@@ -1,0 +1,37 @@
+{
+  "run": "c-stop-async-1",
+  "attempts": 115478,
+  "acked": 115409,
+  "failed": 69,
+  "ambiguous": 0,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 0,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "16:23:31.433",
+  "last_event": "16:26:01.170",
+  "outages": [
+    {
+      "from": "16:24:00.655",
+      "to": "16:24:02.809",
+      "seconds": 2.153764,
+      "errors_in_window": 55,
+      "first_error": "57P01 terminating connection due to administrator command"
+    }
+  ],
+  "error_kinds": {
+    "57P01 terminating connection due to administrator command": 8,
+    "57P03 the database system is shutting down": 34,
+    "context deadline exceeded": 15,
+    "unexpected EOF": 12
+  },
+  "ok_latency_ms": {
+    "p100": 255,
+    "p50": 1,
+    "p95": 2,
+    "p99": 10
+  }
+}

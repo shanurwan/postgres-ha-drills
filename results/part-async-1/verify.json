@@ -1,0 +1,59 @@
+{
+  "run": "part-async-1",
+  "attempts": 109923,
+  "acked": 101559,
+  "failed": 8364,
+  "ambiguous": 0,
+  "lost_acked": 18021,
+  "lost_acked_sample": [
+    "2/2921",
+    "3/2923",
+    "4/2924",
+    "6/2924",
+    "5/2923",
+    "7/2916",
+    "1/2925",
+    "0/2927",
+    "3/2924",
+    "6/2925",
+    "2/2922",
+    "7/2917",
+    "4/2925",
+    "5/2924",
+    "1/2926",
+    "0/2928",
+    "3/2925",
+    "4/2926",
+    "5/2925",
+    "7/2918"
+  ],
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 0,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "16:02:14.793",
+  "last_event": "16:04:44.769",
+  "outages": [
+    {
+      "from": "16:03:06.918",
+      "to": "16:03:28.715",
+      "seconds": 21.797211,
+      "errors_in_window": 8364,
+      "first_error": "57P01 terminating connection due to administrator command"
+    }
+  ],
+  "error_kinds": {
+    "57P01 terminating connection due to administrator command": 8,
+    "57P03 the database system is shutting down": 8315,
+    "context deadline exceeded": 24,
+    "unexpected EOF": 17
+  },
+  "ok_latency_ms": {
+    "p100": 52,
+    "p50": 1,
+    "p95": 2,
+    "p99": 9
+  }
+}

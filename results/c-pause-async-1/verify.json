@@ -1,0 +1,36 @@
+{
+  "run": "c-pause-async-1",
+  "attempts": 110410,
+  "acked": 85189,
+  "failed": 25213,
+  "ambiguous": 8,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 0,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "16:33:47.453",
+  "last_event": "16:36:17.416",
+  "outages": [
+    {
+      "from": "16:34:16.916",
+      "to": "16:34:58.688",
+      "seconds": 41.771411,
+      "errors_in_window": 25221,
+      "first_error": "timeout: context deadline exceeded"
+    }
+  ],
+  "error_kinds": {
+    "context deadline exceeded": 32,
+    "timeout: context deadline exceeded": 8,
+    "unexpected EOF": 25181
+  },
+  "ok_latency_ms": {
+    "p100": 99,
+    "p50": 1,
+    "p95": 2,
+    "p99": 20
+  }
+}

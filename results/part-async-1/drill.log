@@ -1,0 +1,9 @@
+00:01:21.625 run=part-async-1 fault=partition sync=false image=pgha-pg:18 workers=8 rate=100/s each
+00:02:14.175 leader=drl-pg-3
+00:02:44.308 FAULT partition on drl-pg-3
+00:03:54.939 HEAL partition
+00:04:45.212 writers done
+00:09:45.627 cluster not healthy after 300s
+{"members": [{"name": "drl-pg-1", "role": "leader", "state": "running", "api_url": "http://drl-pg-1.ha:8008/patroni", "host": "drl-pg-1.ha", "port": 5432, "timeline": 2}, {"name": "drl-pg-2", "role": "replica", "state": "streaming", "api_url": "http://drl-pg-2.ha:8008/patroni", "host": "drl-pg-2.ha", "port": 5432, "timeline": 2, "receive_lag": 0, "receive_lsn": "0/6711FD8", "replay_lag": 0, "replay_lsn": "0/6711FD8", "lag": 0, "lsn": "0/6711FD8"}], "scope": "drl"}00:09:45.688 WARNING: not healthy after heal
+00:09:45.857 leader after: drl-pg-1
+RESULT acked=101559 lost_acked=18021 ambiguous=0 (present 0) failed=8364 failed_present=0 outages=[21.8]

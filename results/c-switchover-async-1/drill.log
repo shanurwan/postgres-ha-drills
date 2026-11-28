@@ -1,0 +1,8 @@
+00:19:24.222 run=c-switchover-async-1 fault=switchover sync=false image=pgha-pg:18 workers=8 rate=100/s each
+00:20:15.406 leader=drl-pg-1
+00:20:45.544 FAULT switchover on drl-pg-1
+Successfully switched over to "drl-pg-2"
+00:21:57.025 HEAL switchover
+00:22:46.221 writers done
+00:22:47.518 leader after: drl-pg-2
+RESULT acked=116455 lost_acked=0 ambiguous=0 (present 0) failed=62 failed_present=0 outages=[2.1]

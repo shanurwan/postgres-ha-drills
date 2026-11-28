@@ -1,0 +1,9 @@
+00:36:22.023 run=c-etcd-quorum-async-1 fault=etcd-quorum sync=false image=pgha-pg:18 workers=8 rate=100/s each
+00:37:05.931 leader=drl-pg-2
+00:37:36.084 FAULT etcd-quorum on drl-pg-2
+00:38:44.406 HEAL etcd-quorum
+00:39:36.788 writers done
+00:39:37.615 leader after: drl-pg-2
+Traceback (most recent call last):
+  File "<stdin>", line 5, in <module>
+TypeError: 'NoneType' object is not iterable

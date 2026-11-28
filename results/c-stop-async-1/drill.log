@@ -1,0 +1,7 @@
+00:22:50.484 run=c-stop-async-1 fault=stop sync=false image=pgha-pg:18 workers=8 rate=100/s each
+00:23:30.412 leader=drl-pg-3
+00:24:00.517 FAULT stop on drl-pg-3
+00:25:10.566 HEAL stop
+00:26:01.455 writers done
+00:26:02.671 leader after: drl-pg-1
+RESULT acked=115409 lost_acked=0 ambiguous=0 (present 0) failed=69 failed_present=0 outages=[2.2]

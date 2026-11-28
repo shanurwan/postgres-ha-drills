@@ -1,0 +1,35 @@
+{
+  "run": "c-kill-async-1",
+  "attempts": 110717,
+  "acked": 85016,
+  "failed": 25693,
+  "ambiguous": 8,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 0,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "16:26:59.137",
+  "last_event": "16:29:29.111",
+  "outages": [
+    {
+      "from": "16:27:28.632",
+      "to": "16:28:12.123",
+      "seconds": 43.491566,
+      "errors_in_window": 25701,
+      "first_error": "unexpected EOF"
+    }
+  ],
+  "error_kinds": {
+    "context deadline exceeded": 40,
+    "unexpected EOF": 25661
+  },
+  "ok_latency_ms": {
+    "p100": 45,
+    "p50": 1,
+    "p95": 2,
+    "p99": 7
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "run": "c-switchover-async-1",
+  "attempts": 116517,
+  "acked": 116455,
+  "failed": 62,
+  "ambiguous": 0,
+  "lost_acked": 0,
+  "acked_with_syncrep_warning": 0,
+  "lost_with_syncrep_warning": 0,
+  "notices": {},
+  "ambiguous_present": 0,
+  "failed_present": 0,
+  "unexpected_rows": 0,
+  "first_event": "16:20:15.939",
+  "last_event": "16:22:45.919",
+  "outages": [
+    {
+      "from": "16:20:46.130",
+      "to": "16:20:48.271",
+      "seconds": 2.141261,
+      "errors_in_window": 62,
+      "first_error": "57P01 terminating connection due to administrator command"
+    }
+  ],
+  "error_kinds": {
+    "57P01 terminating connection due to administrator command": 8,
+    "57P03 the database system is shutting down": 37,
+    "context deadline exceeded": 8,
+    "unexpected EOF": 9
+  },
+  "ok_latency_ms": {
+    "p100": 190,
+    "p50": 1,
+    "p95": 2,
+    "p99": 14
+  }
+}
